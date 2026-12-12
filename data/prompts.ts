@@ -68,9 +68,9 @@ const raw: Array<[string, string, string, string]> = [
   ["Investor_Deck", "Investor Deck", "Video & Agency", "Presentations"]
 ];
 
-const videoOverrides: Record<string, string> = { NOVA_Space_Systems: "NOVA_Space_Systems_1.mp4" };
+const videoOverrides: Record<string, string | null> = { NOVA_Space_Systems: "NOVA_Space_Systems_1.mp4", AI_Designer_Portfolio: null, "E-commerce_Website": null, Price_Calculator: null, Automation_Machines: null, Taskly: null, Loader_Animation: null, Bold_Portfolio_Hero: null, Glassmorphism_Agency_Hero: null };
 export const promptTemplates: PromptTemplate[] = raw.map(([id, name, category, kind]) => ({
   id, name, category, kind,
   sourceUrl: `https://github.com/charleskerphy-wq/motionsites.ai/blob/main/prompts/${id}.md`,
-  previewVideo: `https://raw.githubusercontent.com/charleskerphy-wq/motionsites.ai/main/assets/videos/${videoOverrides[id] ?? `${id}_0.mp4`}`,
+  previewVideo: videoOverrides[id] === null ? null : `https://raw.githubusercontent.com/charleskerphy-wq/motionsites.ai/main/assets/videos/${videoOverrides[id] ?? `${id}_0.mp4`}`,
 }));
