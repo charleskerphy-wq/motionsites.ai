@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Bell, ChevronDown, Command, Compass, CreditCard, FolderKanban, LayoutTemplate, MessageCircle, Search, Settings2, Sparkles, WandSparkles, Zap, X, Code2, Eye, Copy, Download, LoaderCircle, ExternalLink } from "lucide-react";
 import { promptTemplates } from "@/data/prompts";
 import { ProjectLibrary } from "@/components/project-library";
+import { DerilumScene } from "@/components/derilum-scene";
 
 type PromptDetail = { id: string; prompt: string; videos: string[]; sourceUrl: string };
 
@@ -113,7 +114,7 @@ export default function Home() {
         <motion.section className="hero" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.7,ease:[.22,1,.36,1]}}>
           <div className="heroCopy"><div className="eyebrow"><i/> THE CREATIVE OPERATING SYSTEM</div><h1>Ideas deserve<br/><span>extraordinary.</span></h1><p>From the first spark to the final pixel. Explore world-class visual directions, shape your brief, and bring a remarkable website to life.</p><div className="heroActions"><a className="primaryAction" href="#studio">Start creating <ArrowUpRight size={16}/></a><a className="secondaryAction" href="#library">Explore the collection <span>↗</span></a></div><div className="heroProof"><span className="proofAvatars"><i>D</i><i>✳</i><i>↗</i></span><span>65 curated directions <b>·</b> One creative canvas</span></div></div>
           <div className="heroStage" aria-label="Three-dimensional preview of the Derilum website studio">
-            <div className="stageGlow"/>
+            <div className="stageGlow"/><div className="webglOrb"><DerilumScene/><span className="sceneLabel">LIVE 3D / POINTER REACTIVE</span></div>
             <div className="stageOrbit stageOrbitOne"/><div className="stageOrbit stageOrbitTwo"/>
             <div className="stagePanel stagePanelBack"><div className="panelTop"><i/><i/><i/><span>VISUAL SYSTEM / 04</span></div><div className="backShapes"><b/><b/><b/></div></div>
             <div className="stagePanel stagePanelMain"><div className="panelTop"><span className="panelLogo">d.</span><span>STUDIO / YOUR NEXT IDEA</span><span className="panelLive">● LIVE CANVAS</span></div><div className="panelContent"><small>DESIGN DIRECTION — 001</small><strong>Make it<br/><em>matter.</em></strong><div className="panelLine"/><div className="panelFoot"><span>DERILUM CREATIVE ENGINE</span><span>↗</span></div></div><div className="panelOrb"><WandSparkles size={25}/></div></div>
@@ -121,6 +122,19 @@ export default function Home() {
             <div className="stageSpark stageSparkA">✳</div><div className="stageSpark stageSparkB">✧</div>
           </div>
         </motion.section>
+        <motion.section className="storySection" initial={{opacity:0,y:34}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.75}}>
+          <div className="storyIntro"><div className="eyebrow">A NEW CREATIVE DIMENSION</div><h2>Not another template tool.<br/><span>A new way to think.</span></h2><p>Derilum brings visual direction, creative exploration and a working studio into one fluid experience. Start with inspiration, then shape every detail around your idea.</p><a href="#library" className="storyLink">Explore the design universe <ArrowUpRight size={15}/></a></div>
+          <div className="storyVisual" aria-label="Layered interactive product showcase"><div className="storyHalo"/><div className="showcaseWindow showcaseBack"><div className="showcaseChrome"><i/><i/><i/><span>MOODBOARD / 02</span></div><div className="showcaseTiles"><b/><b/><b/></div></div><div className="showcaseWindow showcaseFront"><div className="showcaseChrome"><span className="miniMark">d.</span><span>CREATIVE DIRECTION</span><span className="livePill">● LIVE</span></div><div className="showcaseArt"><small>EXPLORE THE UNEXPECTED</small><strong>Shape<br/>what's <em>next.</em></strong><div className="artDisc"/></div><div className="showcaseBottom"><span>01 / VISUAL LANGUAGE</span><span>↗</span></div></div><div className="showcaseChip">✳ &nbsp; VISUAL SYSTEM <b>01</b></div></div>
+        </motion.section>
+        <section className="featureStory" aria-label="Derilum product capabilities">
+          <motion.div className="featureHeading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><div className="eyebrow">FROM INSPIRATION TO EXECUTION</div><h2>Every step, in its<br/><span>own creative flow.</span></h2></motion.div>
+          <div className="featureGrid">
+            <motion.article className="featureCard featureWide" whileHover={{y:-6}} transition={{duration:.25}}><div className="featureIndex">01 / DISCOVER</div><div className="featureGraphic graphicOrbit"><i/><i/><i/><b>65</b></div><h3>Find your visual direction.</h3><p>Explore a curated library of original design starting points. Find the mood, structure and energy that feels right.</p><a href="#library">Explore the collection <ArrowUpRight size={14}/></a></motion.article>
+            <motion.article className="featureCard" whileHover={{y:-6}} transition={{duration:.25}}><div className="featureIndex">02 / DEFINE</div><div className="featureGraphic graphicType"><span>YOUR IDEA</span><b>Make it<br/><em>matter.</em></b><i/></div><h3>Turn a thought into a brief.</h3><p>Give your idea a voice. Shape the direction before a single pixel is placed.</p><a href="#studio">Shape your brief <ArrowUpRight size={14}/></a></motion.article>
+            <motion.article className="featureCard" whileHover={{y:-6}} transition={{duration:.25}}><div className="featureIndex">03 / BUILD</div><div className="featureGraphic graphicBuild"><div/><div/><div/><span>LIVE CANVAS ↗</span></div><h3>Bring the experience to life.</h3><p>Move from concept to a first draft, preview the result and keep your projects together.</p><a href="#studio">Open the studio <ArrowUpRight size={14}/></a></motion.article>
+          </div>
+        </section>
+        <motion.section className="manifesto" initial={{opacity:0,scale:.985}} whileInView={{opacity:1,scale:1}} viewport={{once:true,amount:.3}} transition={{duration:.7}}><div className="manifestoMark">d.</div><div className="eyebrow">THE DERILUM PRINCIPLE</div><h2>Great websites don't start with code.<br/><span>They start with a point of view.</span></h2><p>Make the first decision a creative one.</p><a href="#studio" className="primaryAction">Create with Derilum <ArrowUpRight size={16}/></a></motion.section>
         <motion.section id="studio" className="composer" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.1}}>
           <div className="composerHead"><span><Sparkles size={17}/></span><div><b>Start with an idea</b><small>Describe it. Choose a direction. Build your first draft.</small></div><label><i/> AI STUDIO</label></div>
           <textarea aria-label="Describe your website" maxLength={4000} value={brief} onChange={(e)=>{setBrief(e.target.value);setNotice("");}} placeholder="A minimal portfolio for a creative developer, with a dark editorial layout, bold typography and subtle motion…"/>
