@@ -191,3 +191,54 @@ button,a,input,textarea{ -webkit-tap-highlight-color:transparent}
 @media(max-width:760px){.webglOrb{width:235px;height:235px;right:0;top:0;opacity:.95}.sceneLabel{font-size:6px}.storySection{grid-template-columns:1fr;gap:18px;padding:62px 0}.storyIntro h2,.featureHeading h2{font-size:39px}.storyVisual{height:330px}.showcaseFront{width:80%;height:82%;left:5%}.showcaseBack{width:68%;right:1%}.featureStory{padding:15px 0 65px}.featureGrid{grid-template-columns:1fr 1fr}.featureWide{grid-column:1/-1}.featureCard{min-height:340px}.featureWide{min-height:320px}.manifesto{padding:55px 18px;margin-bottom:50px}}
 @media(max-width:480px){.webglOrb{width:195px;height:195px;right:-5%;top:2%}.heroStage{overflow:hidden}.stagePanelMain{left:4%;top:17%;width:87%}.stagePanelBack{right:-5%}.sceneLabel{bottom:2%}.featureGrid{grid-template-columns:1fr}.featureWide{grid-column:auto}.featureCard{min-height:320px}.featureGraphic{height:150px}.storyVisual{height:295px}.showcaseArt{padding:22px 17px}.showcaseArt strong{font-size:36px}.artDisc{width:86px;height:86px}.showcaseChip{right:0;bottom:1%;font-size:7px}.manifesto h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.showcaseFront,.artDisc,.manifesto:after{animation:none!important}}
+
+
+/* Final polish: graceful WebGL fallback, mobile nav fit, and progressive scroll-linked motion */
+.webglOrb{
+  background:radial-gradient(circle at 48% 46%,#a9d87520 0%,#769b4b10 34%,transparent 69%);
+  border-radius:50%;
+}
+@supports (animation-timeline:view()){
+  .storyVisual{
+    animation:storyDepth linear both;
+    animation-timeline:view();
+    animation-range:cover 0% cover 100%;
+  }
+}
+@supports (animation-timeline:scroll()){
+  body:before{
+    content:"";
+    position:fixed;
+    z-index:1000;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+    transform:scaleX(0);
+    transform-origin:left center;
+    background:linear-gradient(90deg,var(--lime),#b5a2ff);
+    box-shadow:0 0 12px #c9f47766;
+    pointer-events:none;
+    animation:pageProgress linear both;
+    animation-timeline:scroll(root block);
+  }
+}
+@keyframes storyDepth{
+  0%{transform:translateY(38px) scale(.94);filter:saturate(.72)}
+  45%{transform:translateY(0) scale(1);filter:saturate(1)}
+  100%{transform:translateY(-28px) scale(1.025);filter:saturate(1.08)}
+}
+@keyframes pageProgress{to{transform:scaleX(1)}}
+@media(max-width:390px){
+  .topbar{gap:7px;padding-left:12px;padding-right:12px}
+  .topNav{min-width:0;flex:1;justify-content:center;gap:8px}
+  .topNav a{font-size:8px;letter-spacing:-.1px}
+  .topNav a:last-child{display:none}
+  .topBrand{font-size:13px;flex-shrink:0}
+  .topRight{flex-shrink:0;gap:6px}
+  .topRight .avatar{width:25px;height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .storyVisual{animation:none!important}
+  body:before{display:none}
+}
