@@ -5,7 +5,9 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return response;
+  if (!url || !key) {
+    return NextResponse.json({ error: "Authentication is temporarily unavailable. Supabase configuration is missing." }, { status: 503 });
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -20,9 +22,8 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
-  const isPublicAuthRoute = ["/login", "/signup", "/auth/callback"].some((path) =>
-    request.nextUrl.pathname.startsWith(path)
-  );
+  const pathname = request.nextUrl.pathname;
+  const isPublicAuthRoute = pathname === "/login" || pathname === "/signup" || pathname === "/auth/callback";
 
   if (!data?.claims && !isPublicAuthRoute) {
     const redirectUrl = request.nextUrl.clone();
