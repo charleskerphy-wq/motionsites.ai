@@ -108,13 +108,20 @@ export default function Home() {
       <div className="sidebarBottom"><div className="credits"><div className="creditTop">GENERATION CREDITS <Zap size={13}/></div><strong>00 <small>/ 20</small></strong><div className="progress"><i/></div><p>Credits activate when billing is connected.</p></div><div className="profile"><span>U</span><div><b>Your account</b><small>Free workspace</small></div><ChevronDown size={14}/></div></div>
     </aside>
     <section className="main">
-      <header className="topbar"><div className="crumb">Workspace <span>/</span> <b>Overview</b></div><div className="topRight"><button aria-label="Notifications" className="bell"><Bell size={17}/><i/></button><a href="#help">Help center</a><span className="avatar">U</span></div></header>
+      <header className="topbar"><a className="topBrand" href="#"><span className="brandIcon"><Command size={17}/></span>derilum<span className="lime">.</span></a><nav className="topNav" aria-label="Main navigation"><a href="#library">Explore designs</a><a href="#studio">AI Studio</a><a href="#projects">My projects</a></nav><div className="topRight"><a className="topHelp" href="#help">Help center</a><button aria-label="Notifications" className="bell"><Bell size={17}/><i/></button><span className="avatar">U</span></div></header>
       <div className="content">
-        <motion.section className="hero" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.45}}>
-          <div><div className="eyebrow"><i/> YOUR CREATIVE WORKSPACE</div><h1>Make something<br/><span>remarkable.</span></h1><p>From a rough idea to a website worth remembering.<br/>Your next great build starts here.</p></div>
-          <div className="orb" aria-hidden="true"><div className="orbit orbitA"/><div className="orbit orbitB"/><div className="orbCore"><WandSparkles size={26}/></div><b>✳</b><i>✧</i></div>
+        <motion.section className="hero" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.7,ease:[.22,1,.36,1]}}>
+          <div className="heroCopy"><div className="eyebrow"><i/> THE CREATIVE OPERATING SYSTEM</div><h1>Ideas deserve<br/><span>extraordinary.</span></h1><p>From the first spark to the final pixel. Explore world-class visual directions, shape your brief, and bring a remarkable website to life.</p><div className="heroActions"><a className="primaryAction" href="#studio">Start creating <ArrowUpRight size={16}/></a><a className="secondaryAction" href="#library">Explore the collection <span>↗</span></a></div><div className="heroProof"><span className="proofAvatars"><i>D</i><i>✳</i><i>↗</i></span><span>65 curated directions <b>·</b> One creative canvas</span></div></div>
+          <div className="heroStage" aria-label="Three-dimensional preview of the Derilum website studio">
+            <div className="stageGlow"/>
+            <div className="stageOrbit stageOrbitOne"/><div className="stageOrbit stageOrbitTwo"/>
+            <div className="stagePanel stagePanelBack"><div className="panelTop"><i/><i/><i/><span>VISUAL SYSTEM / 04</span></div><div className="backShapes"><b/><b/><b/></div></div>
+            <div className="stagePanel stagePanelMain"><div className="panelTop"><span className="panelLogo">d.</span><span>STUDIO / YOUR NEXT IDEA</span><span className="panelLive">● LIVE CANVAS</span></div><div className="panelContent"><small>DESIGN DIRECTION — 001</small><strong>Make it<br/><em>matter.</em></strong><div className="panelLine"/><div className="panelFoot"><span>DERILUM CREATIVE ENGINE</span><span>↗</span></div></div><div className="panelOrb"><WandSparkles size={25}/></div></div>
+            <div className="floatTag floatTagTop"><span>✳</span> DESIGN INTELLIGENCE <b>01</b></div><div className="floatTag floatTagBottom"><span className="tagDot"/> 3D CANVAS <b>READY</b></div>
+            <div className="stageSpark stageSparkA">✳</div><div className="stageSpark stageSparkB">✧</div>
+          </div>
         </motion.section>
-        <motion.section className="composer" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.1}}>
+        <motion.section id="studio" className="composer" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.1}}>
           <div className="composerHead"><span><Sparkles size={17}/></span><div><b>Start with an idea</b><small>Describe it. Choose a direction. Build your first draft.</small></div><label><i/> AI STUDIO</label></div>
           <textarea aria-label="Describe your website" maxLength={4000} value={brief} onChange={(e)=>{setBrief(e.target.value);setNotice("");}} placeholder="A minimal portfolio for a creative developer, with a dark editorial layout, bold typography and subtle motion…"/>
           <div className="composerFoot"><small>{brief.length}/4,000 characters · {chosen ? "Direction: " + chosen.name : "Choose a design direction below"}</small><button onClick={createWebsite} disabled={generating || !selected}>{generating ? <><LoaderCircle size={15} className="spin"/> Building…</> : <>Create website <ArrowUpRight size={16}/></>}</button></div>
