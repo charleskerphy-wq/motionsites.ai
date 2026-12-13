@@ -22,6 +22,8 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const [title, setTitle] = useState("My new website");
+  const [previewHtml, setPreviewHtml] = useState("");
+  const [previewTitle, setPreviewTitle] = useState("");
 
   const loadProjects = useCallback(async () => {
     setLoading(true);
@@ -84,6 +86,13 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
         <button onClick={saveProject} disabled={saving || !title.trim()} style={{ alignSelf: "end", padding: "12px 16px", border: 0, borderRadius: 8, background: "#d7f59b", color: "#10160d", fontWeight: 700, cursor: "pointer", opacity: saving ? .6 : 1 }}>{saving ? "Saving…" : "Save current draft"}</button>
       </div>}
       {notice && <p role="status" style={{ color: "#d7f59b", fontSize: 13 }}>{notice}</p>}
+      {previewHtml && <div style={{ marginTop: 18, border: "1px solid #39453e", borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: 12, background: "#18221d" }}>
+          <strong style={{ fontSize: 13 }}>{previewTitle} · Preview</strong>
+          <button onClick={() => { setPreviewHtml(""); setPreviewTitle(""); }} style={{ border: "1px solid #39453e", borderRadius: 7, padding: "6px 10px", background: "transparent", color: "#e8eee8", cursor: "pointer" }}>Close</button>
+        </div>
+        <iframe title={previewTitle + " saved website preview"} sandbox="allow-scripts" srcDoc={previewHtml} style={{ display: "block", width: "100%", height: 560, border: 0, background: "#fff" }} />
+      </div>}
       <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
         {loading ? <p style={{ color: "#a8b5ad" }}>Loading your projects…</p> : projects.length ? projects.map((project) => (
           <article key={project.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: 14, border: "1px solid #29332e", borderRadius: 10 }}>
@@ -95,10 +104,8 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
               const response = await fetch("/api/projects/" + encodeURIComponent(project.id), { cache: "no-store" });
               const data = await response.json();
               if (response.ok && data.version?.generated_html) {
-                const blob = new Blob([data.version.generated_html], { type: "text/html" });
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank", "noopener,noreferrer");
-                window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+                setPreviewHtml(data.version.generated_html);
+                setPreviewTitle(project.title);
               } else setNotice(data.error || "Could not open this project.");
             }} style={{ padding: "8px 12px", border: "1px solid #39453e", borderRadius: 8, background: "transparent", color: "#d7f59b", cursor: "pointer" }}>Open preview</button>
           </article>
