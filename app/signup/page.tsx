@@ -19,7 +19,7 @@ export default function SignupPage() {
     try {
       const supabase = createClient();
       const { data, error } = await supabase.auth.signUp({
-        email, password, options: { data: { display_name: name.trim() } },
+        email, password, options: { data: { display_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback` },
       });
       if (error) throw error;
       if (data.session) { router.replace("/"); router.refresh(); }
