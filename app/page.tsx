@@ -6,6 +6,7 @@ import { ArrowUpRight, Bell, ChevronDown, Command, Compass, CreditCard, FolderKa
 import { promptTemplates } from "@/data/prompts";
 import { ProjectLibrary } from "@/components/project-library";
 import { DerilumScene } from "@/components/derilum-scene";
+import { DerilumSplineShowcase } from "@/components/derilum-spline-showcase";
 
 type PromptDetail = { id: string; prompt: string; videos: string[]; sourceUrl: string };
 
@@ -126,6 +127,7 @@ export default function Home() {
           <div className="storyIntro"><div className="eyebrow">A NEW CREATIVE DIMENSION</div><h2>Not another template tool.<br/><span>A new way to think.</span></h2><p>Derilum brings visual direction, creative exploration and a working studio into one fluid experience. Start with inspiration, then shape every detail around your idea.</p><a href="#library" className="storyLink">Explore the design universe <ArrowUpRight size={15}/></a></div>
           <div className="storyVisual" aria-label="Layered interactive product showcase"><div className="storyHalo"/><div className="showcaseWindow showcaseBack"><div className="showcaseChrome"><i/><i/><i/><span>MOODBOARD / 02</span></div><div className="showcaseTiles"><b/><b/><b/></div></div><div className="showcaseWindow showcaseFront"><div className="showcaseChrome"><span className="miniMark">d.</span><span>CREATIVE DIRECTION</span><span className="livePill">● LIVE</span></div><div className="showcaseArt"><small>EXPLORE THE UNEXPECTED</small><strong>Shape<br/>what's <em>next.</em></strong><div className="artDisc"/></div><div className="showcaseBottom"><span>01 / VISUAL LANGUAGE</span><span>↗</span></div></div><div className="showcaseChip">✳ &nbsp; VISUAL SYSTEM <b>01</b></div></div>
         </motion.section>
+        <DerilumSplineShowcase />
         <section className="featureStory" aria-label="Derilum product capabilities">
           <motion.div className="featureHeading" initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><div className="eyebrow">FROM INSPIRATION TO EXECUTION</div><h2>Every step, in its<br/><span>own creative flow.</span></h2></motion.div>
           <div className="featureGrid">
