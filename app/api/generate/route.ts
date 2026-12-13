@@ -1,15 +1,23 @@
 import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 
 const RAW_PROMPTS = "https://raw.githubusercontent.com/charleskerphy-wq/motionsites.ai/main/prompts/";
 const MAX_BRIEF_LENGTH = 4000;
 const MAX_TEMPLATE_LENGTH = 45000;
-const requestCounts = new Map<string, { count: number; resetAt: number }>();
+const MAX_REQUEST_BYTES = 16_384;
 
 function cleanGeneratedHtml(value: string) {
   return value.trim().replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
 }
 
 export async function POST(request: Request) {
+  // Never expose a billable provider operation to anonymous callers.
+  const supabase = await createClient();
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  if (claimsError || !claimsData?.claims?.sub) {
+    return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  }
+
   if (process.env.DERILUM_GENERATION_ENABLED !== "true") {
     return NextResponse.json(
       { error: "AI generation is not enabled yet. Finish account protection and configure the AI provider before opening generation to users." },
@@ -22,19 +30,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "The AI provider is not configured on the server." }, { status: 503 });
   }
 
-  const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const usage = requestCounts.get(forwardedFor);
-  if (usage && usage.resetAt > now && usage.count >= 5) {
-    return NextResponse.json({ error: "Generation limit reached. Please wait a minute and try again." }, { status: 429 });
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
-  requestCounts.set(forwardedFor, usage && usage.resetAt > now
-    ? { count: usage.count + 1, resetAt: usage.resetAt }
-    : { count: 1, resetAt: now + 60_000 });
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > MAX_REQUEST_BYTES) {
+    return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+  }
 
   let body: { brief?: unknown; templateId?: unknown };
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
+      return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+    }
+    const parsed: unknown = JSON.parse(rawBody);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Request body must be a JSON object." }, { status: 400 });
+    }
+    body = parsed as { brief?: unknown; templateId?: unknown };
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
