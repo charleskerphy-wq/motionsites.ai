@@ -23,6 +23,10 @@ export async function updateSession(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const pathname = request.nextUrl.pathname;
+
+  // API handlers return their own JSON 401 responses after checking verified claims.
+  // Avoid redirecting fetch() callers to the HTML login page.
+  if (pathname.startsWith("/api/")) return response;
   const isPublicAuthRoute = pathname === "/login" || pathname === "/signup" || pathname === "/auth/callback";
 
   if (!data?.claims && !isPublicAuthRoute) {
