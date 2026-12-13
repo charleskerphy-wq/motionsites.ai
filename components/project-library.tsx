@@ -24,6 +24,7 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
   const [title, setTitle] = useState("My new website");
   const [previewHtml, setPreviewHtml] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
 
   const loadProjects = useCallback(async () => {
     setLoading(true);
@@ -63,10 +64,18 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
   }
 
   async function signOut() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.replace("/login");
-    router.refresh();
+    setSigningOut(true);
+    setNotice("");
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not sign out. Please try again.");
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -77,7 +86,7 @@ export function ProjectLibrary({ html, prompt, templateId }: Props) {
           <h2 style={{ margin: "8px 0", fontSize: 24 }}>My projects<span style={{ color: "#d7f59b" }}>.</span></h2>
           <p style={{ margin: 0, color: "#a8b5ad", fontSize: 13 }}>Saved website drafts are visible only to your account.</p>
         </div>
-        <button onClick={signOut} style={{ padding: "10px 14px", border: "1px solid #39453e", borderRadius: 8, background: "transparent", color: "#e8eee8", cursor: "pointer" }}>Sign out</button>
+        <button onClick={signOut} disabled={signingOut} style={{ padding: "10px 14px", border: "1px solid #39453e", borderRadius: 8, background: "transparent", color: "#e8eee8", cursor: "pointer" }}>{signingOut ? "Signing out…" : "Sign out"}</button>
       </div>
       {html && <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 10, marginTop: 20 }}>
         <label style={{ display: "grid", gap: 6, fontSize: 12, color: "#a8b5ad" }}>Project name
