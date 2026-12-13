@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Bell, ChevronDown, Command, Compass, CreditCard, FolderKanban, LayoutTemplate, MessageCircle, Search, Settings2, Sparkles, WandSparkles, Zap, X, Code2, Eye, Copy, Download, LoaderCircle, ExternalLink } from "lucide-react";
 import { promptTemplates } from "@/data/prompts";
+import { ProjectLibrary } from "@/components/project-library";
 
 type PromptDetail = { id: string; prompt: string; videos: string[]; sourceUrl: string };
 
@@ -135,6 +136,7 @@ export default function Home() {
           <div className="detailHead"><div><div className="eyebrow">SELECTED DESIGN DIRECTION</div><h2>{chosen?.name || selected}<span>.</span></h2></div><button className="iconButton" aria-label="Close selected prompt" onClick={()=>{setSelected("");setDetail(null);}}><X size={17}/></button></div>
           {loadingDetail ? <div className="loadingLine"><LoaderCircle className="spin" size={16}/> Loading original prompt…</div> : detail ? <><div className="detailMeta"><span>{chosen?.category}</span><a href={detail.sourceUrl} target="_blank" rel="noreferrer">Original Markdown <ExternalLink size={13}/></a></div>{detail.videos[0] && <video className="detailVideo" src={detail.videos[0]} controls muted playsInline preload="metadata"/>}<div className="promptText">{detail.prompt.slice(0,2400)}{detail.prompt.length>2400?"…":""}</div><div className="detailActions"><button onClick={copyPrompt}><Copy size={14}/> Copy full prompt</button><button onClick={()=>{setBrief("Use the " + (chosen?.name || "selected") + " design direction as a visual reference. Build an original website for this brief: ");document.getElementById("library")?.scrollIntoView({behavior:"smooth"});}}><Sparkles size={14}/> Use this direction</button></div></> : <p className="notice">Prompt details could not be loaded. Try selecting the card again.</p>}
         </section>}
+        <ProjectLibrary html={generatedHtml} prompt={brief} templateId={selected} />
         <footer><span>DERILUM © 2026</span><span>Ideas into interfaces.</span><span>Built for the curious <b>✳</b></span></footer>
       </div>
     </section>
